@@ -1,0 +1,6 @@
+/**
+ * KodNest Premium Build System — Base (alias)
+ * This file forwards to base.css. Use base.css or index.css in production.
+ */
+
+@import "./base.css";

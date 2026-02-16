@@ -1,0 +1,121 @@
+/**
+ * Test Checklist — Built-in test checklist section.
+ * Uses design-system tokens; premium, clean.
+ */
+
+.test-checklist {
+  max-width: var(--kn-body-max-width);
+}
+
+.test-checklist__summary {
+  margin-top: var(--kn-space-md);
+  margin-bottom: var(--kn-space-sm);
+}
+
+.test-checklist__count {
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-subtext-size);
+  font-weight: 600;
+  color: var(--kn-text);
+  margin: 0 0 var(--kn-space-xs) 0;
+}
+
+.test-checklist__warning {
+  font-size: 0.9375rem;
+  color: var(--kn-warning);
+  margin: 0;
+}
+
+.test-checklist__actions {
+  margin-bottom: var(--kn-space-md);
+}
+
+.test-checklist__reset {
+  font-size: 0.875rem;
+}
+
+.test-checklist__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kn-space-xs);
+}
+
+.test-checklist__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kn-space-xs);
+  padding: var(--kn-space-sm);
+  border: var(--kn-border-width) solid var(--kn-border);
+  border-radius: var(--kn-radius);
+  background: var(--kn-background);
+  position: relative;
+}
+
+.test-checklist__label {
+  display: flex;
+  align-items: center;
+  gap: var(--kn-space-sm);
+  flex-wrap: wrap;
+  cursor: pointer;
+  flex: 1;
+}
+
+.test-checklist__input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--kn-accent);
+  flex-shrink: 0;
+}
+
+.test-checklist__text {
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-subtext-size);
+  color: var(--kn-text);
+}
+
+.test-checklist__hint {
+  font-size: 0.8125rem;
+  color: var(--kn-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: help;
+}
+
+.test-checklist__item:hover .test-checklist__tooltip,
+.test-checklist__item:focus-within .test-checklist__tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.test-checklist__tooltip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: var(--kn-space-xs);
+  padding: var(--kn-space-sm);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--kn-text);
+  background: var(--kn-background);
+  border: var(--kn-border-width) solid var(--kn-border);
+  border-radius: var(--kn-radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--kn-transition-duration) var(--kn-transition-ease),
+              visibility var(--kn-transition-duration) var(--kn-transition-ease);
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (min-width: 520px) {
+  .test-checklist__tooltip {
+    left: auto;
+    right: 0;
+    max-width: 320px;
+  }
+}

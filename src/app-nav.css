@@ -1,0 +1,164 @@
+/**
+ * Job Notification Tracker — Top navigation
+ * KodNest Premium Build System. Active = deep red underline.
+ */
+
+@import "../design-system/tokens.css";
+
+/* ─── Nav bar (replaces generic topbar for this app) ─── */
+.app-nav {
+  height: var(--kn-topbar-height);
+  padding: 0 var(--kn-space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--kn-border);
+  background: var(--kn-background);
+}
+
+.app-nav__brand {
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-subtext-size);
+  font-weight: 600;
+  color: var(--kn-text);
+  text-decoration: none;
+}
+
+.app-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--kn-space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.app-nav__link {
+  font-size: var(--kn-subtext-size);
+  font-weight: 500;
+  color: var(--kn-text-muted);
+  text-decoration: none;
+  padding: var(--kn-space-xs) 0;
+  border-bottom: 2px solid transparent;
+  transition: color var(--kn-transition-duration) var(--kn-transition-ease),
+              border-color var(--kn-transition-duration) var(--kn-transition-ease);
+}
+
+.app-nav__link:hover {
+  color: var(--kn-text);
+}
+
+.app-nav__link--active {
+  color: var(--kn-accent);
+  border-bottom-color: var(--kn-accent);
+}
+
+.app-nav__link--locked {
+  color: var(--kn-text-muted);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ─── Hamburger (hidden on desktop) ─── */
+.app-nav__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--kn-text);
+}
+
+.app-nav__toggle-icon {
+  width: 24px;
+  height: 20px;
+  position: relative;
+}
+
+.app-nav__toggle-icon span {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--kn-transition-duration) var(--kn-transition-ease),
+              opacity var(--kn-transition-duration) var(--kn-transition-ease);
+}
+
+.app-nav__toggle-icon span:nth-child(1) { top: 0; }
+.app-nav__toggle-icon span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+.app-nav__toggle-icon span:nth-child(3) { bottom: 0; }
+
+.app-nav__toggle[aria-expanded="true"] .app-nav__toggle-icon span:nth-child(1) {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+.app-nav__toggle[aria-expanded="true"] .app-nav__toggle-icon span:nth-child(2) {
+  opacity: 0;
+}
+.app-nav__toggle[aria-expanded="true"] .app-nav__toggle-icon span:nth-child(3) {
+  bottom: 50%;
+  transform: translateY(50%) rotate(-45deg);
+}
+
+/* ─── Full-width main (no workspace/panel split) ─── */
+.kn-main--solo {
+  flex-direction: column;
+  padding: var(--kn-space-lg) var(--kn-space-md);
+}
+
+.kn-main--solo .kn-context-header {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ─── Mobile: collapse into hamburger ─── */
+@media (max-width: 768px) {
+  .app-nav__links {
+    position: fixed;
+    top: var(--kn-topbar-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--kn-space-md);
+    gap: 0;
+    background: var(--kn-background);
+    border-bottom: 1px solid var(--kn-border);
+    transform: translateY(-100%);
+    visibility: hidden;
+    opacity: 0;
+    transition: transform var(--kn-transition-duration) var(--kn-transition-ease),
+                visibility var(--kn-transition-duration) var(--kn-transition-ease),
+                opacity var(--kn-transition-duration) var(--kn-transition-ease);
+    z-index: 100;
+  }
+
+  .app-nav__links--open {
+    transform: translateY(0);
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .app-nav__links li {
+    border-bottom: 1px solid var(--kn-border);
+  }
+
+  .app-nav__links li:last-child {
+    border-bottom: none;
+  }
+
+  .app-nav__link {
+    display: block;
+    padding: var(--kn-space-sm);
+  }
+
+  .app-nav__toggle {
+    display: flex;
+  }
+}

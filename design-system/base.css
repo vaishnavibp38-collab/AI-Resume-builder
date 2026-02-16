@@ -1,0 +1,60 @@
+/**
+ * KodNest Premium Build System — Base
+ * Reset, typography, no visual drift.
+ */
+
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--kn-background);
+  color: var(--kn-text);
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);   /* 16–18px */
+  line-height: var(--kn-body-line); /* 1.6–1.8 */
+}
+
+/* Headings — serif, large, generous spacing */
+h1, .kn-heading {
+  font-family: var(--kn-font-serif);
+  font-size: var(--kn-heading-size);
+  line-height: var(--kn-heading-line);
+  letter-spacing: var(--kn-heading-spacing);
+  font-weight: 600;
+  margin: 0 0 var(--kn-space-sm) 0;
+}
+
+.kn-subtext {
+  font-size: var(--kn-subtext-size);
+  line-height: var(--kn-subtext-line);
+  color: var(--kn-text-muted);
+  margin: 0 0 var(--kn-space-md) 0;
+  max-width: var(--kn-body-max-width);
+}
+
+/* Text blocks — max 720px */
+.kn-text-block {
+  max-width: var(--kn-body-max-width);
+  font-size: var(--kn-body-size);
+  line-height: var(--kn-body-line);
+}
+
+/* No decorative fonts, no random sizes */
+p {
+  margin: 0 0 var(--kn-space-sm) 0;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
